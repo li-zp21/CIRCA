@@ -103,46 +103,44 @@
     </p>
 
     <div class="case-carousel" id="case-carousel" role="group" aria-roledescription="carousel" aria-label="Qualitative comparison cases">
+      <div class="case-stage">
       <div class="case-track" id="case-track" tabindex="0">
         <figure class="case-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-          <p class="case-title">Put down the cup, then sit down and stand back up</p>
           <div class="case-media">
             <video class="case-video" autoplay muted loop playsinline preload="metadata"
                    poster="assets/img/case-1-poster.webp"
                    src="assets/video/case-1.mp4"
                    aria-label="CIRCA against two baselines: put down the cup, then sit down and stand back up"></video>
           </div>
-          <figcaption class="case-caption">Left to right: CIRCA, TRUMANS, LINGO.</figcaption>
         </figure>
         <figure class="case-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-          <p class="case-title">Sit down, stand up, then return to reach the cactus</p>
           <div class="case-media">
             <video class="case-video" autoplay muted loop playsinline preload="metadata"
                    poster="assets/img/case-2-poster.webp"
                    src="assets/video/case-2.mp4"
                    aria-label="CIRCA against two baselines: sit down, stand up, then return to reach the cactus"></video>
           </div>
-          <figcaption class="case-caption">Left to right: CIRCA, TRUMANS, LINGO.</figcaption>
         </figure>
         <figure class="case-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-          <p class="case-title">Pick up the book, carry it, then put it down and sit down</p>
           <div class="case-media">
             <video class="case-video" autoplay muted loop playsinline preload="metadata"
                    poster="assets/img/case-3-poster.webp"
                    src="assets/video/case-3.mp4"
                    aria-label="CIRCA against two baselines: pick up the book, carry it, then put it down and sit down"></video>
           </div>
-          <figcaption class="case-caption">Left to right: CIRCA, TRUMANS, LINGO.</figcaption>
         </figure>
       </div>
-      <div class="case-controls">
-        <button class="case-arrow" id="case-prev" type="button" aria-label="Previous case">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <span class="case-counter" id="case-counter" aria-live="polite">1 / 3</span>
-        <button class="case-arrow" id="case-next" type="button" aria-label="Next case">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+      <button class="case-arrow case-arrow--prev" id="case-prev" type="button" aria-label="Previous case">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="case-arrow case-arrow--next" id="case-next" type="button" aria-label="Next case">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      </div>
+      <div class="case-dots" id="case-dots" aria-label="Select a case">
+        <button class="case-dot is-active" type="button" aria-label="Show case 1" aria-current="true"></button>
+        <button class="case-dot" type="button" aria-label="Show case 2"></button>
+        <button class="case-dot" type="button" aria-label="Show case 3"></button>
       </div>
     </div>
   </section>

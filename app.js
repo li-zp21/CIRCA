@@ -97,10 +97,10 @@ function setupHero() {
 
 function setupCaseCarousel() {
   const track = document.getElementById('case-track');
-  const counter = document.getElementById('case-counter');
   const prev = document.getElementById('case-prev');
   const next = document.getElementById('case-next');
   const carousel = document.getElementById('case-carousel');
+  const dots = Array.from(document.querySelectorAll('.case-dot'));
   if (!track) return;
 
   const slides = Array.from(track.querySelectorAll('.case-slide'));
@@ -116,6 +116,15 @@ function setupCaseCarousel() {
     return Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / width)));
   };
 
+  const syncDots = () => {
+    const index = currentIndex();
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === index);
+      if (i === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+
   const goTo = (index) => {
     const target = ((index % count) + count) % count;
     track.scrollTo({
@@ -129,12 +138,16 @@ function setupCaseCarousel() {
     if (scrollTick) return;
     scrollTick = requestAnimationFrame(() => {
       scrollTick = null;
-      if (counter) counter.textContent = (currentIndex() + 1) + ' / ' + count;
+      syncDots();
     });
   }, { passive: true });
 
   if (prev) prev.addEventListener('click', () => goTo(currentIndex() - 1));
   if (next) next.addEventListener('click', () => goTo(currentIndex() + 1));
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => goTo(i));
+  });
 
   if (carousel) {
     carousel.addEventListener('keydown', (event) => {
