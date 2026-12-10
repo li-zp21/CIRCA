@@ -401,6 +401,8 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
 .results-table tr.ref td { color: var(--muted); font-style: italic; }
 .results-table tr.ours td { font-weight: 600; }
 
+.table-note { margin-top: 16px; }
+
 /* ---------------- BibTeX ---------------- */
 
 .bibtex {
