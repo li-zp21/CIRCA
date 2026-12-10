@@ -474,17 +474,17 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   .section { padding-top: 40px; }
   .section--tight { padding-top: 32px; }
   .section h2 { font-size: 1.22rem; }
-  .abstract { text-align: left; font-size: 1rem; }
+  .abstract, .body-text { text-align: left; }
   .results-table { font-size: .8rem; }
   .results-table thead th,
   .results-table tbody td { padding: 5px 6px; }
   .bibtex { padding: 52px 14px 16px; }
   .bibtex pre { font-size: .76rem; }
-  .method-points li { padding-left: 36px; font-size: .96rem; }
   .case-arrow { width: 34px; height: 34px; }
   .case-arrow--prev { left: 6px; }
   .case-arrow--next { right: 6px; }
-  .figure figcaption { font-size: .88rem; text-align: left; }
+  .figure figcaption,
+  .results-table caption { font-size: .88rem; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
