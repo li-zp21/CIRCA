@@ -206,44 +206,6 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   hyphens: auto;
 }
 
-/* ---------------- Method ---------------- */
-
-.method-points {
-  margin: 26px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: mp;
-  display: grid;
-  gap: 14px;
-}
-
-.method-points li {
-  counter-increment: mp;
-  position: relative;
-  padding-left: 42px;
-  font-size: .99rem;
-  line-height: 1.62;
-  color: var(--ink-soft);
-}
-
-.method-points li::before {
-  content: counter(mp);
-  position: absolute;
-  left: 0;
-  top: 2px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--accent-bg);
-  color: var(--accent);
-  font-size: .8rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* ---------------- Video slot (S1) ---------------- */
 
 .video-slot { position: relative; }
