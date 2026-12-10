@@ -170,12 +170,6 @@ function setupCaseCarousel() {
   }, { threshold: 0.5 });
   videos.forEach((video) => observer.observe(video));
 
-  // Start the clip that is showing now; the observer takes over from there.
-  if (videos[0]) {
-    const playing = videos[0].play();
-    if (playing && typeof playing.catch === 'function') playing.catch(() => {});
-  }
-
   // Click the picture to pause or resume; no overlay controls.
   videos.forEach((video) => {
     video.addEventListener('click', () => {
