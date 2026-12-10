@@ -408,6 +408,7 @@ a.figure-link {
 .results-table tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
 
 .results-table tr.ref td { color: var(--muted); font-style: italic; }
+.results-table tr.ours td { font-weight: 600; }
 
 /* ---------------- BibTeX ---------------- */
 
