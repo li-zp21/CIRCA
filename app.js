@@ -40,7 +40,7 @@ function renderVideoSlot() {
   const video = document.createElement('video');
   video.className = 'video-file';
   video.src = S1_FILE;
-  video.poster = 'assets/img/video-s1-poster.webp';
+  video.poster = 'assets/img/video-s1-poster.webp?v=2';
   video.controls = true;
   video.preload = 'metadata';
   video.playsInline = true;
