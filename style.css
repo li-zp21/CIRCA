@@ -159,11 +159,11 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
 
 /* ---------------- Sections ---------------- */
 
-.section { padding-top: 60px; }
+.section { padding-top: 52px; }
 .section--tight { padding-top: 44px; }
 
 .section h2 {
-  font-size: 1.32rem;
+  font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -.005em;
   margin: 0 0 20px;
@@ -473,7 +473,7 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   .btn { padding: 9px 16px; font-size: .89rem; }
   .section { padding-top: 40px; }
   .section--tight { padding-top: 32px; }
-  .section h2 { font-size: 1.18rem; }
+  .section h2 { font-size: 1.22rem; }
   .abstract { text-align: left; font-size: 1rem; }
   .results-table { font-size: .8rem; }
   .results-table thead th,
