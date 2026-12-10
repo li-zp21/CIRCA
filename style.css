@@ -200,7 +200,7 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
 .abstract,
 .body-text {
   margin: 0;
-  font-size: 1.03rem;
+  font-size: 1em;
   line-height: 1.72;
   color: var(--ink-soft);
   text-align: justify;
