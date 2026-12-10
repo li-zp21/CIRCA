@@ -99,64 +99,51 @@
   <section class="section" id="comparison">
     <h2>Qualitative comparison</h2>
     <p class="section-lede">
-      Three long-horizon tasks, each run by CIRCA and two baselines from the same instruction. Click a clip to play it.
+      Three long-horizon tasks, each run by CIRCA and two baselines from the same instruction. Clips play automatically; click one to pause.
     </p>
 
-    <div class="case-tabs" role="tablist" aria-label="Comparison cases">
-      <button class="case-tab is-active" id="case-tab-1" role="tab" aria-selected="true" aria-controls="case-panel-1" type="button">
-        <span class="case-tag">Case 1</span>
-        <span class="case-tab-text">Put down the cup, then sit down and stand back up</span>
-      </button>
-      <button class="case-tab" id="case-tab-2" role="tab" aria-selected="false" aria-controls="case-panel-2" type="button" tabindex="-1">
-        <span class="case-tag">Case 2</span>
-        <span class="case-tab-text">Sit down, stand up, then return to reach the cactus</span>
-      </button>
-      <button class="case-tab" id="case-tab-3" role="tab" aria-selected="false" aria-controls="case-panel-3" type="button" tabindex="-1">
-        <span class="case-tag">Case 3</span>
-        <span class="case-tab-text">Pick up the book, carry it, then put it down and sit down</span>
-      </button>
-    </div>
-
-    <div class="case-panel is-active" id="case-panel-1" role="tabpanel" aria-labelledby="case-tab-1">
-      <div class="case-media">
-        <video class="case-video" muted loop playsinline preload="metadata"
-               poster="assets/img/case-1-poster.webp"
-               src="assets/video/case-1.mp4"
-               aria-label="Case 1 comparison, CIRCA against two baselines: put down the cup, then sit down and stand back up">
-        </video>
-        <button class="play-toggle" type="button" aria-label="Play case 1">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    <div class="case-carousel" id="case-carousel" role="group" aria-roledescription="carousel" aria-label="Qualitative comparison cases">
+      <div class="case-track" id="case-track" tabindex="0">
+        <figure class="case-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <p class="case-title">Put down the cup, then sit down and stand back up</p>
+          <div class="case-media">
+            <video class="case-video" autoplay muted loop playsinline preload="metadata"
+                   poster="assets/img/case-1-poster.webp"
+                   src="assets/video/case-1.mp4"
+                   aria-label="CIRCA against two baselines: put down the cup, then sit down and stand back up"></video>
+          </div>
+          <figcaption class="case-caption">Left to right: CIRCA, TRUMANS, LINGO.</figcaption>
+        </figure>
+        <figure class="case-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+          <p class="case-title">Sit down, stand up, then return to reach the cactus</p>
+          <div class="case-media">
+            <video class="case-video" autoplay muted loop playsinline preload="metadata"
+                   poster="assets/img/case-2-poster.webp"
+                   src="assets/video/case-2.mp4"
+                   aria-label="CIRCA against two baselines: sit down, stand up, then return to reach the cactus"></video>
+          </div>
+          <figcaption class="case-caption">Left to right: CIRCA, TRUMANS, LINGO.</figcaption>
+        </figure>
+        <figure class="case-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+          <p class="case-title">Pick up the book, carry it, then put it down and sit down</p>
+          <div class="case-media">
+            <video class="case-video" autoplay muted loop playsinline preload="metadata"
+                   poster="assets/img/case-3-poster.webp"
+                   src="assets/video/case-3.mp4"
+                   aria-label="CIRCA against two baselines: pick up the book, carry it, then put it down and sit down"></video>
+          </div>
+          <figcaption class="case-caption">Left to right: CIRCA, TRUMANS, LINGO.</figcaption>
+        </figure>
+      </div>
+      <div class="case-controls">
+        <button class="case-arrow" id="case-prev" type="button" aria-label="Previous case">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="case-counter" id="case-counter" aria-live="polite">1 / 3</span>
+        <button class="case-arrow" id="case-next" type="button" aria-label="Next case">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
-    </div>
-
-    <div class="case-panel" id="case-panel-2" role="tabpanel" aria-labelledby="case-tab-2" hidden>
-      <div class="case-media">
-        <video class="case-video" muted loop playsinline preload="metadata"
-               poster="assets/img/case-2-poster.webp"
-               src="assets/video/case-2.mp4"
-               aria-label="Case 2 comparison, CIRCA against two baselines: sit down, stand up, then return to reach the cactus">
-        </video>
-        <button class="play-toggle" type="button" aria-label="Play case 2">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-        </button>
-      </div>
-      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
-    </div>
-
-    <div class="case-panel" id="case-panel-3" role="tabpanel" aria-labelledby="case-tab-3" hidden>
-      <div class="case-media">
-        <video class="case-video" muted loop playsinline preload="metadata"
-               poster="assets/img/case-3-poster.webp"
-               src="assets/video/case-3.mp4"
-               aria-label="Case 3 comparison, CIRCA against two baselines: pick up the book, carry it, then put it down and sit down">
-        </video>
-        <button class="play-toggle" type="button" aria-label="Play case 3">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-        </button>
-      </div>
-      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
     </div>
   </section>
 
