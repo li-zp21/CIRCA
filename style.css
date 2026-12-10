@@ -188,6 +188,12 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   border-radius: 8px;
 }
 
+a.figure-link {
+  display: block;
+  cursor: zoom-in;
+  border-bottom: 0;
+}
+
 .figure figcaption {
   margin-top: 14px;
   font-size: .92rem;
@@ -397,51 +403,64 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   margin-bottom: 2px;
 }
 
-/* ---------------- Key numbers ---------------- */
+/* ---------------- Results table ---------------- */
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--rule);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  overflow: hidden;
+.table-wrap {
+  margin-top: 22px;
+  overflow-x: auto;
 }
 
-.stat {
-  background: var(--bg);
-  padding: 24px 20px 22px;
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table caption {
+  caption-side: bottom;
+  margin-top: 12px;
+  max-width: 76ch;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: .82rem;
+  line-height: 1.55;
+  color: var(--muted);
   text-align: center;
 }
 
-.stat-label {
-  margin: 0;
-  font-size: .82rem;
-  line-height: 1.4;
-  color: var(--muted);
-  min-height: 2.9em;
-}
-.stat-sub { color: var(--ink-soft); }
-
-.stat-value {
-  margin: 10px 0 6px;
-  font-size: 2.35rem;
+.results-table thead th {
+  padding: 6px 10px;
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -.02em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
+  text-align: right;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
 }
-.stat-unit { font-size: .52em; font-weight: 500; margin-left: 2px; }
+.results-table thead th.col-method { text-align: left; }
 
-.stat-note {
-  margin: 0;
-  font-size: .78rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.results-table tbody td {
+  padding: 5px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--rule);
 }
+.results-table tbody td:first-child { text-align: left; }
+
+.results-table tr.group th {
+  padding: 16px 10px 5px;
+  text-align: left;
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+
+.results-table tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+
+.results-table tr.ref td { color: var(--muted); font-style: italic; }
 
 /* ---------------- BibTeX ---------------- */
 
@@ -521,10 +540,9 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   .section--tight { padding-top: 32px; }
   .section h2 { font-size: 1.18rem; }
   .abstract { text-align: left; font-size: 1rem; }
-  .stats { grid-template-columns: 1fr; }
-  .stat-label { min-height: 0; }
-  .stat { padding: 20px 18px; }
-  .stat-value { font-size: 2.1rem; }
+  .results-table { font-size: .8rem; }
+  .results-table thead th,
+  .results-table tbody td { padding: 5px 6px; }
   .bibtex { padding: 52px 14px 16px; }
   .bibtex pre { font-size: .76rem; }
   .method-points li { padding-left: 36px; font-size: .96rem; }
