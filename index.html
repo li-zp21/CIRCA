@@ -35,14 +35,8 @@
     <p class="corresponding"><sup>&dagger;</sup> Corresponding authors</p>
 
     <nav class="actions" aria-label="Paper links">
-      <a class="btn" href="https://arxiv.org/abs/2612.14932" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 2v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        Paper
-      </a>
-      <span class="btn btn-disabled" role="link" aria-disabled="true" tabindex="0" title="Code will be released with the paper">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7 4 12l5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Code (coming soon)
-      </span>
+      <a class="btn" href="https://arxiv.org/abs/2612.14932" target="_blank" rel="noopener">Paper</a>
+      <span class="btn btn-disabled" role="link" aria-disabled="true" tabindex="0" title="Code will be released with the paper">Code (coming soon)</span>
     </nav>
   </header>
 
@@ -71,7 +65,7 @@
       <img
         src="assets/img/teaser-1200.webp"
         srcset="assets/img/teaser-1200.webp 1200w, assets/img/teaser-2000.webp 2000w"
-        sizes="(max-width: 1000px) 92vw, 900px"
+        sizes="(max-width: 760px) calc(100vw - 32px), 796px"
         width="2000" height="1264"
         alt="CIRCA generates a continuous sequence of human-object-scene interactions from a high-level instruction."
         fetchpriority="high" decoding="async">
@@ -86,7 +80,7 @@
       <img
         src="assets/img/system-overview-1200.webp"
         srcset="assets/img/system-overview-1200.webp 1200w, assets/img/system-overview-2000.webp 2000w"
-        sizes="(max-width: 1000px) 92vw, 900px"
+        sizes="(max-width: 760px) calc(100vw - 32px), 796px"
         width="2000" height="891"
         alt="System overview of CIRCA showing VLM planning, the conditioned tokenizer, rollout correction training, and closed-loop motion execution."
         loading="lazy" decoding="async">
@@ -102,6 +96,7 @@
     <h2>Method walkthrough</h2>
     <div class="video-slot" id="video-slot-s1" data-video-key="s1"></div>
     <p class="figure-caption"><b>Video 1.</b> One instruction, one office: the planner revisits its plan when the upper shelf turns out to be empty, and again when the client has not arrived.</p>
+    <p class="video-note" id="video-note-s1" hidden>Video coming soon.</p>
   </section>
 
   <!-- ============ Qualitative comparison (S2) ============ -->
@@ -172,38 +167,40 @@
 
     <div class="table-wrap">
       <table class="results-table">
-        <caption><b>Table 1.</b> Task execution on Test-120 and Transfer-237, with annotated or VLM-planned goals. “Recorded” is recorded motion, shown as a reference and not counted as a compared method. Success and goal accuracy are higher-is-better; collision and skate are lower-is-better.</caption>
+        <caption><b>Table 1.</b> Task execution on Test-120 and Transfer-237 with annotated or VLM-planned goals.</caption>
         <thead>
           <tr>
             <th scope="col" class="col-method">Method</th>
-            <th scope="col">Episode ↑</th>
-            <th scope="col">Subtask ↑</th>
-            <th scope="col">Collision ↓</th>
-            <th scope="col">Skate ↓</th>
+            <th scope="col">Episode</th>
+            <th scope="col">Subtask</th>
+            <th scope="col">Collision</th>
+            <th scope="col">Skate</th>
+            <th scope="col">FID</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="group"><th scope="rowgroup" colspan="5">Test-120, annotated goals</th></tr>
-          <tr class="ref"><td>Recorded motion</td><td>93.3</td><td>95.9</td><td>1.3</td><td>0.164</td></tr>
-          <tr><td>TRUMANS</td><td>81.7</td><td>88.5</td><td>18.0</td><td>0.194</td></tr>
-          <tr><td>LINGO</td><td>23.3</td><td>33.5</td><td>26.2</td><td>0.179</td></tr>
-          <tr><td>SceMoS</td><td>6.7</td><td>16.0</td><td>41.0</td><td>0.140</td></tr>
-          <tr><td>CLoSD</td><td>9.2</td><td>19.3</td><td>61.8</td><td>0.246</td></tr>
-          <tr><td>InteractAgent</td><td>0.0</td><td>1.9</td><td>37.9</td><td><b>0.078</b></td></tr>
-          <tr class="ours"><td>CIRCA (ours)</td><td><b>86.7</b></td><td><b>92.6</b></td><td><b>10.5</b></td><td>0.187</td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="6">Test-120</th></tr>
+          <tr class="ref"><td>Recorded motion</td><td>93.3</td><td>95.9</td><td>1.3</td><td>0.164</td><td>0.00</td></tr>
+          <tr><td>TRUMANS</td><td>81.7</td><td>88.5</td><td>18.0</td><td>0.194</td><td>3.90</td></tr>
+          <tr><td>LINGO</td><td>23.3</td><td>33.5</td><td>26.2</td><td>0.179</td><td>4.08</td></tr>
+          <tr><td>SceMoS</td><td>6.7</td><td>16.0</td><td>41.0</td><td>0.140</td><td>8.22</td></tr>
+          <tr><td>CLoSD</td><td>9.2</td><td>19.3</td><td>61.8</td><td>0.246</td><td>17.49</td></tr>
+          <tr><td>InteractAgent</td><td>0.0</td><td>1.9</td><td>37.9</td><td><b>0.078</b></td><td>31.26</td></tr>
+          <tr class="ours"><td>CIRCA (ours)</td><td><b>86.7</b></td><td><b>92.6</b></td><td><b>10.5</b></td><td>0.187</td><td><b>3.79</b></td></tr>
 
-          <tr class="group"><th scope="rowgroup" colspan="5">Transfer-237, annotated goals</th></tr>
-          <tr><td>TRUMANS</td><td>64.6</td><td>64.0</td><td>22.3</td><td>0.062</td></tr>
-          <tr><td>LINGO</td><td>13.1</td><td>15.0</td><td>33.5</td><td><b>0.040</b></td></tr>
-          <tr class="ours"><td>CIRCA (ours)</td><td><b>94.1</b></td><td><b>95.4</b></td><td><b>19.8</b></td><td>0.120</td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="6">Transfer-237, annotated goals</th></tr>
+          <tr><td>TRUMANS</td><td>64.6</td><td>64.0</td><td>22.3</td><td>0.062</td><td>&ndash;</td></tr>
+          <tr><td>LINGO</td><td>13.1</td><td>15.0</td><td>33.5</td><td><b>0.040</b></td><td>&ndash;</td></tr>
+          <tr class="ours"><td>CIRCA (ours)</td><td><b>94.1</b></td><td><b>95.4</b></td><td><b>19.8</b></td><td>0.120</td><td>&ndash;</td></tr>
 
-          <tr class="group"><th scope="rowgroup" colspan="5">Transfer-237, VLM-planned goals</th></tr>
-          <tr><td>TRUMANS</td><td>73.0</td><td>73.0</td><td>31.5</td><td>0.072</td></tr>
-          <tr><td>LINGO</td><td>22.4</td><td>25.1</td><td>38.4</td><td><b>0.043</b></td></tr>
-          <tr class="ours"><td>CIRCA (ours)</td><td><b>96.2</b></td><td><b>97.3</b></td><td><b>26.6</b></td><td>0.149</td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="6">Transfer-237, VLM-planned goals</th></tr>
+          <tr><td>TRUMANS</td><td>73.0</td><td>73.0</td><td>31.5</td><td>0.072</td><td>&ndash;</td></tr>
+          <tr><td>LINGO</td><td>22.4</td><td>25.1</td><td>38.4</td><td><b>0.043</b></td><td>&ndash;</td></tr>
+          <tr class="ours"><td>CIRCA (ours)</td><td><b>96.2</b></td><td><b>97.3</b></td><td><b>26.6</b></td><td>0.149</td><td>&ndash;</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="table-note">Episode and Subtask are the whole-episode and subtask completion rates and are higher-is-better. Collision is the scene penetration rate, Skate the foot-skating ratio, and FID the distance between generated and recorded motion distributions; all three are lower-is-better.</p>
   </section>
 
   <!-- ============ BibTeX ============ -->

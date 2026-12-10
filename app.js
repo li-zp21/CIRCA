@@ -35,9 +35,13 @@ function renderVideoSlot() {
 
     wrap.appendChild(iframe);
     slot.replaceChildren(wrap);
+
+    const note = document.getElementById('video-note-s1');
+    if (note) note.hidden = true;
     return;
   }
 
+  // No video yet: show a clean still, with the status line placed under the figure.
   const wrap = document.createElement('div');
   wrap.className = 'video-placeholder';
 
@@ -48,12 +52,11 @@ function renderVideoSlot() {
   img.loading = 'lazy';
   img.alt = 'A frame from the CIRCA method walkthrough showing the planner selecting a subtask in a reconstructed office scene.';
 
-  const label = document.createElement('p');
-  label.className = 'placeholder-label';
-  label.textContent = 'Video coming soon';
-
-  wrap.append(img, label);
+  wrap.append(img);
   slot.replaceChildren(wrap);
+
+  const note = document.getElementById('video-note-s1');
+  if (note) note.hidden = false;
 }
 
 /* ---------------- Hero loop video ---------------- */
