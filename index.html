@@ -40,23 +40,13 @@
     </nav>
   </header>
 
-  <!-- ============ Hero (shown only when the loop video exists) ============ -->
-  <section class="hero" id="hero" hidden>
-    <video id="hero-video" class="hero-video"
-           autoplay muted loop playsinline preload="none"
-           data-poster="assets/hero/hero_poster.jpg"
-           aria-label="Continuous human-object-scene interaction generated from a single instruction">
-      <source src="assets/hero/hero_loop.mp4" type="video/mp4">
-    </video>
-    <p class="hero-caption">A single instruction — “Get ready to meet a client at the office.” — drives a continuous human-object-scene interaction.</p>
-  </section>
-
   <!-- ============ Abstract ============ -->
   <section class="section section--first" id="abstract">
     <h2>Abstract</h2>
     <p class="abstract">
       Generating human motion for a high-level request such as "stay home and enjoy a relaxing weekend" requires a virtual human to choose and carry out activities in a 3D scene. The agent determines activities and interaction targets as execution progresses. A planner can determine what to do and where, but its motion model must interpret local 3D geometry and continue from self-generated states that drift from recorded training motion. We present CIRCA, a hierarchical system with closed-loop subtask planning and motion execution. A vision-language agent maintains a coarse activity plan and uses current observations and execution history to select the next subtask with spatial goals and routes. Within each subtask, the motion executor repeatedly generates motion from updated body and scene states; the subtask outcome then guides the agent's next decision. A motion language model, initialized from a pretrained point-cloud language model, reads the subtask, the local scene point cloud and its own recent motion, and predicts discrete codes that a conditioned tokenizer decodes into full-body motion. To continue from its own drifted states, the motion language model is trained with rollout correction. We evaluate all methods on long-horizon tasks in unseen scenes under a unified protocol. CIRCA completes more subtasks and full episodes than the strongest baseline, with less scene penetration.
     </p>
+    <p class="abstract-link"><a href="#walkthrough">Watch the method walkthrough ↓</a></p>
   </section>
 
   <!-- ============ Teaser ============ -->

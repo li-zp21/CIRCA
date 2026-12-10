@@ -59,43 +59,6 @@ function renderVideoSlot() {
   if (note) note.hidden = false;
 }
 
-/* ---------------- Hero loop video ---------------- */
-
-function setupHero() {
-  const hero = document.getElementById('hero');
-  const video = document.getElementById('hero-video');
-  if (!hero || !video) return;
-
-  let settled = false;
-  const show = () => {
-    if (settled) return;
-    settled = true;
-    if (video.dataset.poster) video.poster = video.dataset.poster;
-    hero.hidden = false;
-    const playing = video.play();
-    if (playing && typeof playing.catch === 'function') playing.catch(() => {});
-  };
-  const hide = () => {
-    if (settled) return;
-    settled = true;
-    hero.hidden = true;
-  };
-
-  // The hero block stays hidden until the loop clip really decodes, so the
-  // page falls back to the teaser figure when the clip has not been rendered yet.
-  video.addEventListener('loadeddata', show, { once: true });
-  video.addEventListener('error', hide, { once: true });
-  const source = video.querySelector('source');
-  if (source) source.addEventListener('error', hide);
-
-  video.load();
-
-  // Safety net: if nothing loads, keep the teaser as the top visual.
-  window.setTimeout(() => {
-    if (!settled && video.readyState === 0) hide();
-  }, 3500);
-}
-
 /* ---------------- Comparison clips ---------------- */
 
 function pauseAllCases() {
@@ -234,7 +197,6 @@ function setupCopy() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderVideoSlot();
-  setupHero();
   setupCaseVideos();
   setupCopy();
 });
