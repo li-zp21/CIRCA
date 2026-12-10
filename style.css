@@ -205,6 +205,8 @@ a.figure-link {
   margin-right: auto;
 }
 
+.figure + .body-text { margin-top: 26px; }
+
 /* ---------------- Abstract ---------------- */
 
 .abstract,
