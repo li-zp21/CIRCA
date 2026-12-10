@@ -172,12 +172,6 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   color: var(--ink);
 }
 
-.section-lede {
-  margin: -6px 0 20px;
-  color: var(--muted);
-  font-size: .96rem;
-}
-
 /* ---------------- Figures ---------------- */
 
 .figure { margin: 0; }
@@ -302,6 +296,7 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
 
 /* ---------------- Comparison carousel ---------------- */
 
+.case-carousel { margin-top: 22px; }
 .case-stage { position: relative; }
 .case-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .case-track::-webkit-scrollbar { display: none; }
