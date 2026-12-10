@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIRCA: Learning Scene-Grounded Motion Agents for Long-Horizon Human-Object-Scene Interaction</title>
+<meta name="description" content="CIRCA is a hierarchical system with closed-loop subtask planning and motion execution for long-horizon human-object-scene interaction.">
+<meta property="og:title" content="CIRCA: Learning Scene-Grounded Motion Agents for Long-Horizon Human-Object-Scene Interaction">
+<meta property="og:description" content="A hierarchical system with closed-loop subtask planning and motion execution for long-horizon human-object-scene interaction.">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="page">
+
+  <!-- ============ Header ============ -->
+  <header class="masthead">
+    <h1 class="title">CIRCA: Learning Scene-Grounded Motion Agents for Long-Horizon Human-Object-Scene Interaction</h1>
+
+    <p class="authors">
+      <span class="author">Zipeng Li<sup>1</sup></span>,
+      <span class="author">Yifan Wu<sup>1</sup></span>,
+      <span class="author">Huaijin Pi<sup>1</sup></span>,
+      <span class="author">Zhouyingcheng Liao<sup>1,2</sup></span>,
+      <span class="author">Taku Komura<sup>1&dagger;</sup></span>,
+      <span class="author">Wenjia Wang<sup>1&dagger;</sup></span>
+    </p>
+
+    <p class="affiliations">
+      <span><sup>1</sup>The University of Hong Kong</span>
+      <span><sup>2</sup>Miro Dynamics</span>
+    </p>
+    <p class="corresponding"><sup>&dagger;</sup> Corresponding authors</p>
+
+    <nav class="actions" aria-label="Paper links">
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2612.14932" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Paper (arXiv)
+      </a>
+      <span class="btn btn-disabled" role="link" aria-disabled="true" tabindex="0" title="Code will be released with the paper">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7 4 12l5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Code (coming soon)
+      </span>
+    </nav>
+  </header>
+
+  <!-- ============ Hero (shown only when the loop video exists) ============ -->
+  <section class="hero" id="hero" hidden>
+    <video id="hero-video" class="hero-video"
+           autoplay muted loop playsinline preload="none"
+           data-poster="assets/hero/hero_poster.jpg"
+           aria-label="Continuous human-object-scene interaction generated from a single instruction">
+      <source src="assets/hero/hero_loop.mp4" type="video/mp4">
+    </video>
+    <p class="hero-caption">A single instruction — “Get ready to meet a client at the office.” — drives a continuous human-object-scene interaction.</p>
+  </section>
+
+  <!-- ============ Teaser ============ -->
+  <section class="section section--tight" id="teaser">
+    <figure class="figure">
+      <img
+        src="assets/img/teaser-1200.webp"
+        srcset="assets/img/teaser-1200.webp 1200w, assets/img/teaser-2000.webp 2000w"
+        sizes="(max-width: 1000px) 92vw, 960px"
+        width="2000" height="1264"
+        alt="CIRCA generates a continuous sequence of human-object-scene interactions from a high-level instruction."
+        fetchpriority="high" decoding="async">
+      <figcaption>Given one high-level request, CIRCA plans successive subtasks and executes them as one continuous motion sequence in a reconstructed 3D scene.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Abstract ============ -->
+  <section class="section" id="abstract">
+    <h2>Abstract</h2>
+    <p class="abstract">
+      Generating human motion for a high-level request such as "stay home and enjoy a relaxing weekend" requires a virtual human to choose and carry out activities in a 3D scene. The agent determines activities and interaction targets as execution progresses. A planner can determine what to do and where, but its motion model must interpret local 3D geometry and continue from self-generated states that drift from recorded training motion. We present CIRCA, a hierarchical system with closed-loop subtask planning and motion execution. A vision-language agent maintains a coarse activity plan and uses current observations and execution history to select the next subtask with spatial goals and routes. Within each subtask, the motion executor repeatedly generates motion from updated body and scene states; the subtask outcome then guides the agent's next decision. A motion language model, initialized from a pretrained point-cloud language model, reads the subtask, the local scene point cloud and its own recent motion, and predicts discrete codes that a conditioned tokenizer decodes into full-body motion. To continue from its own drifted states, the motion language model is trained with rollout correction. We evaluate all methods on long-horizon tasks in unseen scenes under a unified protocol. CIRCA completes more subtasks and full episodes than the strongest baseline, with less scene penetration.
+    </p>
+  </section>
+
+  <!-- ============ Method ============ -->
+  <section class="section" id="method">
+    <h2>Method</h2>
+    <figure class="figure figure--wide">
+      <img
+        src="assets/img/system-overview-1200.webp"
+        srcset="assets/img/system-overview-1200.webp 1200w, assets/img/system-overview-2000.webp 2000w"
+        sizes="(max-width: 1000px) 92vw, 960px"
+        width="2000" height="891"
+        alt="System overview of CIRCA showing VLM planning, the conditioned tokenizer, rollout correction training, and closed-loop motion execution."
+        loading="lazy" decoding="async">
+      <figcaption>Overview of CIRCA: closed-loop planning with a vision-language agent, and scene-grounded motion execution with a motion language model.</figcaption>
+    </figure>
+
+    <ol class="method-points">
+      <li>A vision-language agent reads the coarse activity plan together with a scene view and the execution history, then selects the next subtask along with its spatial goal and route.</li>
+      <li>A conditioned tokenizer encodes the pelvis route, wrist targets and body history; the motion language model predicts discrete codes that the conditioned decoder turns into full-body motion.</li>
+      <li>Rollout correction trains only the motion language model, so that it learns to continue from the drifted states it produces itself.</li>
+      <li>The outcome of each subtask feeds back to the planner to decide the next one, and at inference time every component stays frozen.</li>
+    </ol>
+  </section>
+
+  <!-- ============ Method walkthrough (S1) ============ -->
+  <section class="section" id="walkthrough">
+    <h2>Method walkthrough</h2>
+    <div class="video-slot" id="video-slot-s1" data-video-key="s1"></div>
+  </section>
+
+  <!-- ============ Qualitative comparison (S2) ============ -->
+  <section class="section" id="comparison">
+    <h2>Qualitative comparison</h2>
+    <p class="section-lede">
+      Three long-horizon tasks, each run by CIRCA and two baselines from the same instruction. Click a clip to play it.
+    </p>
+
+    <div class="case-tabs" role="tablist" aria-label="Comparison cases">
+      <button class="case-tab is-active" id="case-tab-1" role="tab" aria-selected="true" aria-controls="case-panel-1" type="button">
+        <span class="case-tag">Case 1</span>
+        <span class="case-tab-text">Put down the cup, then sit down and stand back up</span>
+      </button>
+      <button class="case-tab" id="case-tab-2" role="tab" aria-selected="false" aria-controls="case-panel-2" type="button" tabindex="-1">
+        <span class="case-tag">Case 2</span>
+        <span class="case-tab-text">Sit down, stand up, then return to reach the cactus</span>
+      </button>
+      <button class="case-tab" id="case-tab-3" role="tab" aria-selected="false" aria-controls="case-panel-3" type="button" tabindex="-1">
+        <span class="case-tag">Case 3</span>
+        <span class="case-tab-text">Pick up the book, carry it, then put it down and sit down</span>
+      </button>
+    </div>
+
+    <div class="case-panel is-active" id="case-panel-1" role="tabpanel" aria-labelledby="case-tab-1">
+      <div class="case-media">
+        <video class="case-video" muted loop playsinline preload="metadata"
+               poster="assets/img/case-1-poster.webp"
+               src="assets/video/case-1.mp4"
+               aria-label="Case 1 comparison, CIRCA against two baselines: put down the cup, then sit down and stand back up">
+        </video>
+        <button class="play-toggle" type="button" aria-label="Play case 1">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
+    </div>
+
+    <div class="case-panel" id="case-panel-2" role="tabpanel" aria-labelledby="case-tab-2" hidden>
+      <div class="case-media">
+        <video class="case-video" muted loop playsinline preload="metadata"
+               poster="assets/img/case-2-poster.webp"
+               src="assets/video/case-2.mp4"
+               aria-label="Case 2 comparison, CIRCA against two baselines: sit down, stand up, then return to reach the cactus">
+        </video>
+        <button class="play-toggle" type="button" aria-label="Play case 2">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
+    </div>
+
+    <div class="case-panel" id="case-panel-3" role="tabpanel" aria-labelledby="case-tab-3" hidden>
+      <div class="case-media">
+        <video class="case-video" muted loop playsinline preload="metadata"
+               poster="assets/img/case-3-poster.webp"
+               src="assets/video/case-3.mp4"
+               aria-label="Case 3 comparison, CIRCA against two baselines: pick up the book, carry it, then put it down and sit down">
+        </video>
+        <button class="play-toggle" type="button" aria-label="Play case 3">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
+    </div>
+  </section>
+
+  <!-- ============ Key numbers ============ -->
+  <section class="section" id="results">
+    <h2>Results</h2>
+    <div class="stats">
+      <div class="stat">
+        <p class="stat-label">Episode success<br><span class="stat-sub">Test-120</span></p>
+        <p class="stat-value">86.7<span class="stat-unit">%</span></p>
+        <p class="stat-note">strongest baseline 81.7%</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Episode success<br><span class="stat-sub">Transfer-237 (VLM-planned)</span></p>
+        <p class="stat-value">96.2<span class="stat-unit">%</span></p>
+        <p class="stat-note">strongest baseline 73.0%</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Collision rate<br><span class="stat-sub">Test-120</span></p>
+        <p class="stat-value">10.5<span class="stat-unit">%</span></p>
+        <p class="stat-note">strongest baseline 18.0%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BibTeX ============ -->
+  <section class="section" id="bibtex">
+    <h2>BibTeX</h2>
+    <div class="bibtex">
+      <button class="copy-btn" type="button" id="copy-bib" aria-live="polite">Copy</button>
+<pre id="bibtext">@article{li2026circa,
+  title   = {CIRCA: Learning Scene-Grounded Motion Agents for Long-Horizon Human-Object-Scene Interaction},
+  author  = {Li, Zipeng and Wu, Yifan and Pi, Huaijin and Liao, Zhouyingcheng and Komura, Taku and Wang, Wenjia},
+  journal = {arXiv preprint arXiv:2612.14932},
+  year    = {2026}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a> project page.</p>
+  <p class="updated">Last updated: December 2026</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
