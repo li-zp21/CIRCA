@@ -359,11 +359,11 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
 .results-table caption {
   caption-side: bottom;
   margin-top: 12px;
-  max-width: 76ch;
+  max-width: 78ch;
   margin-left: auto;
   margin-right: auto;
-  font-size: .82rem;
-  line-height: 1.55;
+  font-size: .92rem;
+  line-height: 1.6;
   color: var(--muted);
   text-align: center;
 }
@@ -458,7 +458,6 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   color: var(--muted);
 }
 .page-footer p { margin: 0 0 4px; }
-.page-footer .updated { color: #8b939a; }
 
 /* ---------------- Responsive ---------------- */
 
