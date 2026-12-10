@@ -35,8 +35,14 @@
     <p class="corresponding"><sup>&dagger;</sup> Corresponding authors</p>
 
     <nav class="actions" aria-label="Paper links">
-      <a class="btn" href="https://arxiv.org/abs/2612.14932" target="_blank" rel="noopener">Paper</a>
-      <span class="btn btn-disabled" role="link" aria-disabled="true" tabindex="0" title="Code will be released with the paper">Code (coming soon)</span>
+      <a class="btn" href="https://arxiv.org/abs/2612.14932" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Paper
+      </a>
+      <span class="btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7 4 12l5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Code (coming soon)
+      </span>
     </nav>
   </header>
 
@@ -59,7 +65,7 @@
         width="2000" height="1264"
         alt="CIRCA generates a continuous sequence of human-object-scene interactions from a high-level instruction."
         fetchpriority="high" decoding="async">
-      <figcaption><b>Figure 1.</b> From the request “show how a person spends the rest of the day after returning home”, the planner keeps a coarse activity plan and picks successive subtasks from scene views and execution history; the motion executor carries each one out in the reconstructed scene.</figcaption>
+      <figcaption><b>Figure 1.</b> From one request, CIRCA keeps a coarse activity plan and picks successive subtasks from the current scene view and execution history; the executor carries each one out in the reconstructed scene.</figcaption>
     </figure>
   </section>
 
@@ -74,7 +80,7 @@
         width="2000" height="891"
         alt="System overview of CIRCA showing VLM planning, the conditioned tokenizer, rollout correction training, and closed-loop motion execution."
         loading="lazy" decoding="async">
-      <figcaption><b>Figure 2.</b> (a) A vision-language agent reads the activity plan, a scene view and the execution history, then selects the next subtask with its spatial goal and route. (b) A conditioned tokenizer encodes pelvis routes, wrist targets and body history; the motion language model predicts discrete codes that the conditioned decoder turns into full-body motion. (c) Rollout correction trains only the motion language model, on histories it produced itself. (d) The executor updates local geometry, conditions and body history after each segment, and the subtask outcome returns to the planner. All parameters stay frozen at inference.</figcaption>
+      <figcaption><b>Figure 2.</b> (a) The visual planner picks the next subtask from the activity plan, a scene view and the execution history; (b)–(d) the motion model turns it into full-body motion, and the outcome returns to the planner. All parameters stay frozen at inference.</figcaption>
     </figure>
     <p class="body-text">
       CIRCA splits a long-horizon request into a loop between planning and execution. The planner never commits to a full trajectory: it keeps a coarse activity plan, looks at the current scene, and decides one subtask at a time, each with a spatial goal and a coarse route. The executor then generates motion for that subtask from the local point cloud, the subtask text and its own recent body history, and the outcome of the subtask — reached, blocked or failed — becomes the input to the next planning step. Because the executor continues from states it generated itself rather than from recorded motion, the motion language model is trained with rollout correction: it is asked to continue from its own drifted histories, and the reference continuations are encoded by the tokenizer, which stays frozen.
