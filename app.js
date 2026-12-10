@@ -183,25 +183,46 @@ function setupCopy() {
     }, 1600);
   };
 
+  const legacyCopy = (text) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+    document.body.removeChild(area);
+    return copied;
+  };
+
   button.addEventListener('click', async () => {
     const text = pre.textContent.trim();
+    let copied = false;
+
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
-      } else {
-        const area = document.createElement('textarea');
-        area.value = text;
-        area.setAttribute('readonly', '');
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand('copy');
-        document.body.removeChild(area);
+        copied = true;
       }
+    } catch (err) {
+      copied = false;
+    }
+
+    if (!copied) copied = legacyCopy(text);
+
+    if (copied) {
       button.textContent = 'Copied';
       button.classList.add('is-done');
-    } catch (err) {
+    } else {
+      // Last resort: select the text so a plain Ctrl+C works.
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
       button.textContent = 'Press Ctrl+C';
     }
     reset();
