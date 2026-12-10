@@ -35,53 +35,53 @@
     <p class="corresponding"><sup>&dagger;</sup> Corresponding authors</p>
 
     <nav class="actions" aria-label="Paper links">
-      <a class="btn" href="https://arxiv.org/abs/2612.14932" target="_blank" rel="noopener">
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2612.14932" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        Paper
+        Paper (arXiv)
       </a>
-      <span class="btn">
+      <span class="btn btn-primary">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7 4 12l5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Code (coming soon)
       </span>
     </nav>
   </header>
 
-  <!-- ============ Abstract ============ -->
-  <section class="section section--first" id="abstract">
-    <h2>Abstract</h2>
-    <p class="abstract">
-      Generating human motion for a high-level request such as "stay home and enjoy a relaxing weekend" requires a virtual human to choose and carry out activities in a 3D scene. The agent determines activities and interaction targets as execution progresses. A planner can determine what to do and where, but its motion model must interpret local 3D geometry and continue from self-generated states that drift from recorded training motion. We present CIRCA, a hierarchical system with closed-loop subtask planning and motion execution. A vision-language agent maintains a coarse activity plan and uses current observations and execution history to select the next subtask with spatial goals and routes. Within each subtask, the motion executor repeatedly generates motion from updated body and scene states; the subtask outcome then guides the agent's next decision. A motion language model, initialized from a pretrained point-cloud language model, reads the subtask, the local scene point cloud and its own recent motion, and predicts discrete codes that a conditioned tokenizer decodes into full-body motion. To continue from its own drifted states, the motion language model is trained with rollout correction. We evaluate all methods on long-horizon tasks in unseen scenes under a unified protocol. CIRCA completes more subtasks and full episodes than the strongest baseline, with less scene penetration.
-    </p>
-    <p class="abstract-link"><a href="#walkthrough">Watch the method walkthrough ↓</a></p>
-  </section>
-
   <!-- ============ Teaser ============ -->
-  <section class="section" id="teaser">
+  <section class="section section--tight" id="teaser">
     <figure class="figure">
       <img
         src="assets/img/teaser-1200.webp"
         srcset="assets/img/teaser-1200.webp 1200w, assets/img/teaser-2000.webp 2000w"
-        sizes="(max-width: 760px) calc(100vw - 32px), 796px"
+        sizes="(max-width: 1000px) 92vw, 960px"
         width="2000" height="1264"
         alt="CIRCA generates a continuous sequence of human-object-scene interactions from a high-level instruction."
         fetchpriority="high" decoding="async">
-      <figcaption><b>Figure 1.</b> From one request, CIRCA keeps a coarse activity plan and picks successive subtasks from the current scene view and execution history; the executor carries each one out in the reconstructed scene.</figcaption>
+      <figcaption>Given one high-level request, CIRCA plans successive subtasks and executes them as one continuous motion sequence in a reconstructed 3D scene.</figcaption>
     </figure>
+  </section>
+
+  <!-- ============ Abstract ============ -->
+  <section class="section" id="abstract">
+    <h2>Abstract</h2>
+    <p class="abstract">
+      Generating human motion for a high-level request such as "stay home and enjoy a relaxing weekend" requires a virtual human to choose and carry out activities in a 3D scene. The agent determines activities and interaction targets as execution progresses. A planner can determine what to do and where, but its motion model must interpret local 3D geometry and continue from self-generated states that drift from recorded training motion. We present CIRCA, a hierarchical system with closed-loop subtask planning and motion execution. A vision-language agent maintains a coarse activity plan and uses current observations and execution history to select the next subtask with spatial goals and routes. Within each subtask, the motion executor repeatedly generates motion from updated body and scene states; the subtask outcome then guides the agent's next decision. A motion language model, initialized from a pretrained point-cloud language model, reads the subtask, the local scene point cloud and its own recent motion, and predicts discrete codes that a conditioned tokenizer decodes into full-body motion. To continue from its own drifted states, the motion language model is trained with rollout correction. We evaluate all methods on long-horizon tasks in unseen scenes under a unified protocol. CIRCA completes more subtasks and full episodes than the strongest baseline, with less scene penetration.
+    </p>
   </section>
 
   <!-- ============ Method ============ -->
   <section class="section" id="method">
     <h2>Method</h2>
-    <figure class="figure">
+    <figure class="figure figure--wide">
       <img
         src="assets/img/system-overview-1200.webp"
         srcset="assets/img/system-overview-1200.webp 1200w, assets/img/system-overview-2000.webp 2000w"
-        sizes="(max-width: 760px) calc(100vw - 32px), 796px"
+        sizes="(max-width: 1000px) 92vw, 960px"
         width="2000" height="891"
         alt="System overview of CIRCA showing VLM planning, the conditioned tokenizer, rollout correction training, and closed-loop motion execution."
         loading="lazy" decoding="async">
-      <figcaption><b>Figure 2.</b> (a) The visual planner picks the next subtask from the activity plan, a scene view and the execution history; (b)–(d) the motion model turns it into full-body motion, and the outcome returns to the planner. All parameters stay frozen at inference.</figcaption>
+      <figcaption>Overview of CIRCA: closed-loop planning with a vision-language agent, and scene-grounded motion execution with a motion language model.</figcaption>
     </figure>
+
     <p class="body-text">
       CIRCA splits a long-horizon request into a loop between planning and execution. The planner never commits to a full trajectory: it keeps a coarse activity plan, looks at the current scene, and decides one subtask at a time, each with a spatial goal and a coarse route. The executor then generates motion for that subtask from the local point cloud, the subtask text and its own recent body history, and the outcome of the subtask — reached, blocked or failed — becomes the input to the next planning step. Because the executor continues from states it generated itself rather than from recorded motion, the motion language model is trained with rollout correction: it is asked to continue from its own drifted histories, and the reference continuations are encoded by the tokenizer, which stays frozen.
     </p>
@@ -91,23 +91,27 @@
   <section class="section" id="walkthrough">
     <h2>Method walkthrough</h2>
     <div class="video-slot" id="video-slot-s1" data-video-key="s1"></div>
-    <p class="figure-caption"><b>Video 1.</b> One instruction, one office: the planner revisits its plan when the upper shelf turns out to be empty, and again when the client has not arrived.</p>
-    <p class="video-note" id="video-note-s1" hidden>Video coming soon.</p>
   </section>
 
   <!-- ============ Qualitative comparison (S2) ============ -->
   <section class="section" id="comparison">
     <h2>Qualitative comparison</h2>
+    <p class="section-lede">
+      Three long-horizon tasks, each run by CIRCA and two baselines from the same instruction. Click a clip to play it.
+    </p>
 
     <div class="case-tabs" role="tablist" aria-label="Comparison cases">
       <button class="case-tab is-active" id="case-tab-1" role="tab" aria-selected="true" aria-controls="case-panel-1" type="button">
-        Case 1
+        <span class="case-tag">Case 1</span>
+        <span class="case-tab-text">Put down the cup, then sit down and stand back up</span>
       </button>
       <button class="case-tab" id="case-tab-2" role="tab" aria-selected="false" aria-controls="case-panel-2" type="button" tabindex="-1">
-        Case 2
+        <span class="case-tag">Case 2</span>
+        <span class="case-tab-text">Sit down, stand up, then return to reach the cactus</span>
       </button>
       <button class="case-tab" id="case-tab-3" role="tab" aria-selected="false" aria-controls="case-panel-3" type="button" tabindex="-1">
-        Case 3
+        <span class="case-tag">Case 3</span>
+        <span class="case-tab-text">Pick up the book, carry it, then put it down and sit down</span>
       </button>
     </div>
 
@@ -122,7 +126,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         </button>
       </div>
-      <p class="figure-caption"><b>Video 2a.</b> Put down the cup, then sit down and stand back up. Left to right: CIRCA, TRUMANS, LINGO.</p>
+      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
     </div>
 
     <div class="case-panel" id="case-panel-2" role="tabpanel" aria-labelledby="case-tab-2" hidden>
@@ -136,7 +140,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         </button>
       </div>
-      <p class="figure-caption"><b>Video 2b.</b> Sit down, stand up, then return to reach the cactus. Left to right: CIRCA, TRUMANS, LINGO.</p>
+      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
     </div>
 
     <div class="case-panel" id="case-panel-3" role="tabpanel" aria-labelledby="case-tab-3" hidden>
@@ -150,53 +154,30 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         </button>
       </div>
-      <p class="figure-caption"><b>Video 2c.</b> Pick up the book, carry it, then put it down and sit down. Left to right: CIRCA, TRUMANS, LINGO.</p>
+      <figcaption>Left: CIRCA. Middle and right: baselines. The clip loops; click to pause.</figcaption>
     </div>
   </section>
 
-  <!-- ============ Results ============ -->
+  <!-- ============ Key numbers ============ -->
   <section class="section" id="results">
     <h2>Results</h2>
-    <p class="body-text">
-      On Test-120 CIRCA completes 86.7% of episodes against 81.7% for the strongest baseline, with a collision rate of 10.5% against 18.0%. On Transfer-237 under VLM-planned goals the gap widens to 96.2% against 73.0%.
-    </p>
-
-    <div class="table-wrap">
-      <table class="results-table">
-        <caption><b>Table 1.</b> Task execution on Test-120 and Transfer-237 with annotated or VLM-planned goals.</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="col-method">Method</th>
-            <th scope="col">Episode</th>
-            <th scope="col">Subtask</th>
-            <th scope="col">Collision</th>
-            <th scope="col">Skate</th>
-            <th scope="col">FID</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="group"><th scope="rowgroup" colspan="6">Test-120</th></tr>
-          <tr class="ref"><td>Recorded motion</td><td>93.3</td><td>95.9</td><td>1.3</td><td>0.164</td><td>0.00</td></tr>
-          <tr><td>TRUMANS</td><td>81.7</td><td>88.5</td><td>18.0</td><td>0.194</td><td>3.90</td></tr>
-          <tr><td>LINGO</td><td>23.3</td><td>33.5</td><td>26.2</td><td>0.179</td><td>4.08</td></tr>
-          <tr><td>SceMoS</td><td>6.7</td><td>16.0</td><td>41.0</td><td>0.140</td><td>8.22</td></tr>
-          <tr><td>CLoSD</td><td>9.2</td><td>19.3</td><td>61.8</td><td>0.246</td><td>17.49</td></tr>
-          <tr><td>InteractAgent</td><td>0.0</td><td>1.9</td><td>37.9</td><td><b>0.078</b></td><td>31.26</td></tr>
-          <tr class="ours"><td>CIRCA (ours)</td><td><b>86.7</b></td><td><b>92.6</b></td><td><b>10.5</b></td><td>0.187</td><td><b>3.79</b></td></tr>
-
-          <tr class="group"><th scope="rowgroup" colspan="6">Transfer-237, annotated goals</th></tr>
-          <tr><td>TRUMANS</td><td>64.6</td><td>64.0</td><td>22.3</td><td>0.062</td><td>&ndash;</td></tr>
-          <tr><td>LINGO</td><td>13.1</td><td>15.0</td><td>33.5</td><td><b>0.040</b></td><td>&ndash;</td></tr>
-          <tr class="ours"><td>CIRCA (ours)</td><td><b>94.1</b></td><td><b>95.4</b></td><td><b>19.8</b></td><td>0.120</td><td>&ndash;</td></tr>
-
-          <tr class="group"><th scope="rowgroup" colspan="6">Transfer-237, VLM-planned goals</th></tr>
-          <tr><td>TRUMANS</td><td>73.0</td><td>73.0</td><td>31.5</td><td>0.072</td><td>&ndash;</td></tr>
-          <tr><td>LINGO</td><td>22.4</td><td>25.1</td><td>38.4</td><td><b>0.043</b></td><td>&ndash;</td></tr>
-          <tr class="ours"><td>CIRCA (ours)</td><td><b>96.2</b></td><td><b>97.3</b></td><td><b>26.6</b></td><td>0.149</td><td>&ndash;</td></tr>
-        </tbody>
-      </table>
+    <div class="stats">
+      <div class="stat">
+        <p class="stat-label">Episode success<br><span class="stat-sub">Test-120</span></p>
+        <p class="stat-value">86.7<span class="stat-unit">%</span></p>
+        <p class="stat-note">strongest baseline 81.7%</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Episode success<br><span class="stat-sub">Transfer-237 (VLM-planned)</span></p>
+        <p class="stat-value">96.2<span class="stat-unit">%</span></p>
+        <p class="stat-note">strongest baseline 73.0%</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Collision rate<br><span class="stat-sub">Test-120</span></p>
+        <p class="stat-value">10.5<span class="stat-unit">%</span></p>
+        <p class="stat-note">strongest baseline 18.0%</p>
+      </div>
     </div>
-    <p class="table-note">Episode and Subtask are the whole-episode and subtask completion rates and are higher-is-better. Collision is the scene penetration rate, Skate the foot-skating ratio, and FID the distance between generated and recorded motion distributions; all three are lower-is-better.</p>
   </section>
 
   <!-- ============ BibTeX ============ -->

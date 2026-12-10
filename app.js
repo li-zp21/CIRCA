@@ -35,13 +35,9 @@ function renderVideoSlot() {
 
     wrap.appendChild(iframe);
     slot.replaceChildren(wrap);
-
-    const note = document.getElementById('video-note-s1');
-    if (note) note.hidden = true;
     return;
   }
 
-  // No video yet: show a clean still, with the status line placed under the figure.
   const wrap = document.createElement('div');
   wrap.className = 'video-placeholder';
 
@@ -52,11 +48,49 @@ function renderVideoSlot() {
   img.loading = 'lazy';
   img.alt = 'A frame from the CIRCA method walkthrough showing the planner selecting a subtask in a reconstructed office scene.';
 
-  wrap.append(img);
-  slot.replaceChildren(wrap);
+  const label = document.createElement('p');
+  label.className = 'placeholder-label';
+  label.textContent = 'Video coming soon';
 
-  const note = document.getElementById('video-note-s1');
-  if (note) note.hidden = false;
+  wrap.append(img, label);
+  slot.replaceChildren(wrap);
+}
+
+/* ---------------- Hero loop video ---------------- */
+
+function setupHero() {
+  const hero = document.getElementById('hero');
+  const video = document.getElementById('hero-video');
+  if (!hero || !video) return;
+
+  let settled = false;
+  const show = () => {
+    if (settled) return;
+    settled = true;
+    if (video.dataset.poster) video.poster = video.dataset.poster;
+    hero.hidden = false;
+    const playing = video.play();
+    if (playing && typeof playing.catch === 'function') playing.catch(() => {});
+  };
+  const hide = () => {
+    if (settled) return;
+    settled = true;
+    hero.hidden = true;
+  };
+
+  // The hero block stays hidden until the loop clip really decodes, so the
+  // page falls back to the teaser figure when the clip has not been rendered yet.
+  video.addEventListener('loadeddata', show, { once: true });
+  video.addEventListener('error', hide, { once: true });
+  const source = video.querySelector('source');
+  if (source) source.addEventListener('error', hide);
+
+  video.load();
+
+  // Safety net: if nothing loads, keep the teaser as the top visual.
+  window.setTimeout(() => {
+    if (!settled && video.readyState === 0) hide();
+  }, 3500);
 }
 
 /* ---------------- Comparison clips ---------------- */
@@ -197,6 +231,7 @@ function setupCopy() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderVideoSlot();
+  setupHero();
   setupCaseVideos();
   setupCopy();
 });
