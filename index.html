@@ -90,7 +90,10 @@
   <!-- ============ Video walkthrough (S1) ============ -->
   <section class="section" id="walkthrough">
     <h2>Video walkthrough</h2>
-    <div class="video-slot" id="video-slot-s1" data-video-key="s1"></div>
+    <figure class="figure">
+      <div class="video-slot" id="video-slot-s1" data-video-key="s1"></div>
+      <figcaption>One office, one instruction: the planner revisits its plan when the upper shelf turns out to be empty, and again when the client has not arrived.</figcaption>
+    </figure>
   </section>
 
   <!-- ============ Qualitative comparison (S2) ============ -->
@@ -152,7 +155,7 @@
 
     <div class="table-wrap">
       <table class="results-table">
-        <caption>Task execution on Test-120 and Transfer-237 with annotated or VLM-planned goals.</caption>
+        <caption>Task execution on Test-120 and Transfer-237 with annotated or VLM-planned goals. “Recorded motion” is shown as a reference and is not a compared method.</caption>
         <thead>
           <tr>
             <th scope="col" class="col-method">Method</th>
@@ -164,7 +167,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr class="group"><th scope="rowgroup" colspan="6">Test-120</th></tr>
+          <tr class="group"><th scope="rowgroup" colspan="6">Test-120, annotated goals</th></tr>
           <tr class="ref"><td>Recorded motion</td><td>93.3</td><td>95.9</td><td>1.3</td><td>0.164</td><td>0.00</td></tr>
           <tr><td>TRUMANS</td><td>81.7</td><td>88.5</td><td>18.0</td><td>0.194</td><td>3.90</td></tr>
           <tr><td>LINGO</td><td>23.3</td><td>33.5</td><td>26.2</td><td>0.179</td><td>4.08</td></tr>
