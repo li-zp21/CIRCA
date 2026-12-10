@@ -188,12 +188,6 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   border-radius: 8px;
 }
 
-a.figure-link {
-  display: block;
-  cursor: zoom-in;
-  border-bottom: 0;
-}
-
 .figure figcaption {
   margin-top: 14px;
   font-size: .92rem;
