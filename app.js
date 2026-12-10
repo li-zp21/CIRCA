@@ -13,7 +13,7 @@ const VIDEOS = {
   s2c: ""
 };
 
-/* ---------------- S1 method walkthrough ---------------- */
+/* ---------------- S1 video walkthrough ---------------- */
 
 function renderVideoSlot() {
   const slot = document.getElementById('video-slot-s1');
@@ -28,7 +28,7 @@ function renderVideoSlot() {
     const iframe = document.createElement('iframe');
     iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
                  '?rel=0&modestbranding=1';
-    iframe.title = 'CIRCA: method walkthrough';
+    iframe.title = 'CIRCA: video walkthrough';
     iframe.loading = 'lazy';
     iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     iframe.allowFullscreen = true;
@@ -46,7 +46,7 @@ function renderVideoSlot() {
   img.width = 1600;
   img.height = 900;
   img.loading = 'lazy';
-  img.alt = 'A frame from the CIRCA method walkthrough showing the planner selecting a subtask in a reconstructed office scene.';
+  img.alt = 'A frame from the CIRCA video walkthrough showing the planner selecting a subtask in a reconstructed office scene.';
 
   const label = document.createElement('p');
   label.className = 'placeholder-label';
