@@ -208,33 +208,13 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
   border: 0;
 }
 
-.video-placeholder {
-  position: relative;
+/* Local 1080p walkthrough player (matches the rounded media frame). */
+.video-file {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
+  display: block;
   border-radius: 10px;
-  overflow: hidden;
   background: #0e1113;
-}
-.video-placeholder img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: .82;
-}
-.video-placeholder .placeholder-label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  margin: 0;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: rgba(10, 16, 18, .74);
-  color: #f4f6f6;
-  font-size: .92rem;
-  letter-spacing: .01em;
-  backdrop-filter: blur(3px);
 }
 
 /* ---------------- Comparison carousel ---------------- */

@@ -3,15 +3,14 @@
    ============================================================ */
 
 /* -------- Video configuration --------------------------------
-   Fill in the YouTube IDs when the videos are uploaded. An empty
-   string renders a poster placeholder instead of an empty frame.
+   S1 plays from the 1080p file shipped with the page. Fill in a
+   YouTube ID to switch that slot to an embed instead.
    ------------------------------------------------------------ */
 const VIDEOS = {
-  s1:  "",
-  s2a: "",
-  s2b: "",
-  s2c: ""
+  s1: ""
 };
+
+const S1_FILE = 'assets/video/s1-walkthrough.mp4';
 
 /* ---------------- S1 video walkthrough ---------------- */
 
@@ -38,22 +37,17 @@ function renderVideoSlot() {
     return;
   }
 
-  const wrap = document.createElement('div');
-  wrap.className = 'video-placeholder';
+  const video = document.createElement('video');
+  video.className = 'video-file';
+  video.src = S1_FILE;
+  video.poster = 'assets/img/video-s1-poster.webp';
+  video.controls = true;
+  video.preload = 'metadata';
+  video.playsInline = true;
+  video.setAttribute('aria-label',
+    'CIRCA video walkthrough: one instruction in an office, with the planner re-planning when the shelf is empty and when the client does not arrive.');
 
-  const img = document.createElement('img');
-  img.src = 'assets/img/video-s1-poster.webp';
-  img.width = 1600;
-  img.height = 900;
-  img.loading = 'lazy';
-  img.alt = 'A frame from the CIRCA video walkthrough showing the planner selecting a subtask in a reconstructed office scene.';
-
-  const label = document.createElement('p');
-  label.className = 'placeholder-label';
-  label.textContent = 'Video coming soon';
-
-  wrap.append(img, label);
-  slot.replaceChildren(wrap);
+  slot.replaceChildren(video);
 }
 
 /* ---------------- Hero loop video ---------------- */
