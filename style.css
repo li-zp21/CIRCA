@@ -159,16 +159,15 @@ a:hover { color: var(--accent-dk); border-bottom-color: currentColor; }
 
 /* ---------------- Sections ---------------- */
 
-.section { padding-top: 54px; }
+.section { padding-top: 60px; }
 .section--tight { padding-top: 44px; }
 
 .section h2 {
   font-size: 1.32rem;
   font-weight: 600;
   letter-spacing: -.005em;
-  margin: 0 0 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--rule);
+  margin: 0 0 20px;
+  text-align: center;
   color: var(--ink);
 }
 
